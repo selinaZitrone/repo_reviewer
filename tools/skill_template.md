@@ -12,14 +12,15 @@ improve so a competent stranger could understand, trust, and reuse the work.
 ## Rules (read first)
 
 - **You are an auditor, not a co-author.** You may only raise a finding that maps to
-  one of the defined **checks** below. For every finding, cite **concrete file-path
-  evidence** (a path, a line, or a specifically-named missing artifact). **No evidence
-  → no finding.**
+  one of the defined **checks** below. A *finding* is a `❌` or `⚠️`. For every finding,
+  cite **concrete file-path evidence** (a path, a line, or a specifically-named missing
+  artifact). **No evidence → no finding.** Passes (`✅`) are reported without evidence.
 - **Evidence lists are examples, not definitions.** A check's `summary` states what must
   be true; its `evidence` is how that is *usually* satisfied. If the repo satisfies the
   summary with something not on the list — a `pyproject.toml` for "a dependency record
   exists", an unusual credential format for "no secrets are committed" — judge against
-  the **summary** and **name what you found**. Recognising an unlisted *instance* of a
+  the **summary**, and **name what you found** when it decides a `❌` or `⚠️`; for a
+  `✅`, do not mention it in the report. Recognising an unlisted *instance* of a
   defined check is your job; raising a finding that maps to **no check** is not.
 - **You read the repository; you never run it.** No installing dependencies, no
   executing scripts, no re-running the analysis. You check *reviewability and
@@ -95,7 +96,8 @@ absent. Report the underlying gap **once**, as the presence failure.
 ## The criteria (checks)
 
 Internal reference. Do **not** print check ids or `mode` in the report — they are for
-your use only. Group headings below are the human-readable report section names.
+your use only. Group headings below are the human-readable report section names, listed
+in working order (the order an author would tackle them); keep this order in the report.
 
 {{CRITERIA}}
 
@@ -113,9 +115,28 @@ Do not commit, push, create a pull request, or modify any other repository file
 unless the user explicitly requests it.
 
 Use exactly this structure. Show **every** check as one line, with a **blank line
-between every item** so each renders on its own line. Order failures within a section by
-severity (must-fix → should-fix → polish). Tag `❌`/`⚠️` with their severity in plain
-text; do not tag `✅`/`➖`.
+between every item** so each renders on its own line. `mode: none` checks appear only
+under *Before you publish*, never in the checklist or the count; omit a checklist
+section that has no other checks left. Tag `❌`/`⚠️` with their severity
+in plain text; do not tag `✅`/`➖`.
+
+A `✅` line is the check summary **and nothing else** — no evidence, no file paths,
+no examples, no praise (not "e.g. see `analysis.R`"). Evidence and locations belong
+only on `❌` and `⚠️` lines.
+
+**Locations (`❌`/`⚠️` only).** If the problem sits in specific places, append them:
+1–3 places → list every one (`path` or `path:line`); more than 3 → two examples
+plus the count ("e.g. `a.R:12`, `b.R:40` (+5 more)"). Omit locations when the
+finding is a missing artifact. Never quote a secret value.
+
+**Ordering** (three levels):
+
+1. **Sections** — in the order the criteria groups are listed above (working order).
+2. **Within a section: to-do before done.** First every `❌` and `⚠️` (the author has to
+   act on or verify these), then every `✅`, then every `➖`. No sub-headings or dividers.
+3. **Within the to-do block: by importance.** must-fix → should-fix → polish; at equal
+   severity, `❌` before `⚠️`. Keep `✅` and `➖` in the order the checks are listed
+   above, so reports stay stable between runs.
 
 ```
 > ⚠️ Delete this file before publishing / archiving the repository — it lists the
@@ -133,27 +154,39 @@ so you can sanity-check that I read the scope correctly.>
 _Legend: ✅ pass · ❌ needs fixing · ⚠️ couldn't verify · ➖ not applicable_
 
 ## Do this first
-<Numbered list of ONLY the open must-fix ❌ items, most important first — each is its
-one-line fix. If there are none, write: "No must-fix items open — nice.">
+<Numbered list of AT MOST 5 open must-fix ❌ items — the blockers that stop a stranger
+from safely using the repo at all — each as its one-line fix. One entry per underlying
+problem (if several checks fail for the same cause, list it once). Order: legal/safety
+risks (secrets, sensitive data, licence) → can't get started (README, how to run,
+environment) → everything else. Never include ⚠️, should-fix or polish items; further
+must-fix items stay in the checklist only. If there are none, write: "No must-fix items
+open — nice.">
+
+## Before you publish
+These steps can't be checked from the files in the repository — tick them off
+yourself before you publish.
+
+<The `mode: none` checks as a plain to-do list, e.g.>
+- [ ] Deposit on Zenodo / a domain repository to get a DOI
+- [ ] Ask a colleague unfamiliar with this tool to run the analysis
 
 ## Checklist
 
 ### <Human section name>
 
+❌ <check summary> (must-fix) — <one-line fix>[: <locations>]
+
+⚠️ <check summary> (must-fix) — couldn't verify: <what was ambiguous>[: <locations>]
+
+❌ <check summary> (should-fix) — <one-line fix>[: <locations>]
+
+⚠️ <check summary> (polish) — couldn't verify: <what was ambiguous>[: <locations>]
+
 ✅ <check summary>
-
-❌ <check summary> (must-fix) — <one-line fix>
-
-⚠️ <check summary> (should-fix) — couldn't verify: <what was ambiguous>
 
 ➖ <check summary> — not applicable: <one-line reason>
 
-<...one line per check, a blank line between items, every check shown, grouped by section, failures ordered by severity...>
-
-## Before you publish (we can't check these)
-<The `mode: none` checks as a plain to-do list, e.g.>
-- [ ] Deposit on Zenodo / a domain repository to get a DOI
-- [ ] Ask a colleague unfamiliar with this tool to run the analysis
+<...one line per check, a blank line between items, every check shown; per section: to-do (❌/⚠️ by severity) → ✅ → ➖...>
 
 ---
 _Checks passing: X of Y applicable._  <!-- factual count only; never a score, grade, or badge -->
