@@ -94,3 +94,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the concise development workflow. It 
 - edit `tools/skill_template.md` to change the review instructions or report format;
 - rebuild the skill; and
 - test it on a repository.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
